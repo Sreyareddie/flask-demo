@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Welcome</h2>
+  {% if user %}
+    <p>You are signed in as <strong>{{ user.name or user.preferred_username }}</strong>.</p>
+    <p><a href="{{ url_for('profile') }}">View profile</a> | <a href="{{ url_for('logout') }}">Logout</a></p>
+  {% else %}
+    <p>You are not signed in.</p>
+    <p><a href="{{ url_for('login') }}">Sign in with Microsoft (Azure AD)</a></p>
+  {% endif %}
+</div>
+{% endblock %}
